@@ -11,7 +11,11 @@ connectDB();
 
 app.use(
   cors({
-    origin: "*",
+    origin: [
+      "https://sukrangarments.com",
+      "https://www.sukrangarments.com",
+      "http://localhost:5173", // local development er jonno (Vite default port)
+    ],
     credentials: true,
   }),
 );

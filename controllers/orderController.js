@@ -81,3 +81,27 @@ exports.trackOrder = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+
+exports.deleteOrder = async (req, res) => {
+  try {
+    const order = await Order.findByIdAndDelete(req.params.id);
+
+    if (!order) {
+      return res.status(404).json({
+        message: "অর্ডার পাওয়া যায়নি",
+      });
+    }
+
+    res.status(200).json({
+      message: "অর্ডার ডিলিট হয়েছে",
+    });
+  } catch (err) {
+    console.error("Delete Order Error:", err);
+
+    res.status(500).json({
+      message: "সার্ভার এরর",
+      error: err.message,
+    });
+  }
+};
