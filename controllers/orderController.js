@@ -1,5 +1,8 @@
+const Lead = require("../models/Lead");
 const Order = require("../models/Order");
-const Lead = require("../models/Lead"); // 👈 লিড মডেলটি এখানে ইমপোর্ট করা হয়েছে
+
+
+const { sendPurchaseEvent } = require("../services/metaCapi");
 
 // অর্ডার করা (এবং সাথে সাথে পেন্ডিং লিড ডিলেট করা)
 exports.createOrder = async (req, res) => {
@@ -23,6 +26,8 @@ exports.createOrder = async (req, res) => {
         );
       }
     }
+    // Send Purchase event to Meta CAPI
+    await sendPurchaseEvent({ order, req });
 
     res.status(201).json({ message: "অর্ডার সফল হয়েছে ✅", order });
   } catch (err) {
